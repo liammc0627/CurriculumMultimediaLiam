@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liam McCluskey Bellver</title>
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+  <div id="widget">
+    <button onclick="toggleWidget()"> Accesibilidad</button>
+    <div id="widget-panel">
+      <p><strong>Texto</strong></p>
+      <button onclick="aumentarTexto()">+ Tamaño</button>
+      <button onclick="toggleAlineacion()">Alineación</button>
+
+      <p><strong>Visual</strong></p>
+      <button onclick="toggleContraste()">Contraste</button>
+      <button onclick="toggleGrises()">Escala grises</button>
+
+      <p><strong>Orientación</strong></p>
+      <button onclick="toggleEnlaces()">Resaltar enlaces</button>
+      <button onclick="toggleEstructura()">Estructura</button>
+
+      <button id="btn-reset" onclick="resetTodo()">Resetear</button>
+    </div>
+  </div>
+
+  <nav>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#experiencia">Experiencia</a>
+    <a href="#formacion">Formación</a>
+    <a href="#audio">Audio</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <header>
+    <h1>Liam McCluskey Bellver</h1>
+    <p>Estudiante DAW · Desarrollo Web · Ciberseguridad</p>
+    <a href="#contacto" class="btn">Contactar</a>
+    <a href="LiamMcCluskeyBellver-S2Grupo__2_.pdf" class="btn" download>Descargar CV</a>
+  </header>
+
+  <section id="sobre-mi">
+    <h2>Sobre mí</h2>
+    <div class="sobre-grid">
+      <img src="FotoLiamCurriculum.jpeg" alt="Foto de perfil de Liam McCluskey" />
+      <div>
+        <p>Soy estudiante de DAW en el IES Serpis (Valencia). Me apasiona el desarrollo web orientado a la ciberseguridad y quiero integrar buenas prácticas de seguridad desde el código.</p>
+        <br>
+        <p><strong>Idiomas:</strong> Inglés · Español · Catalán (nativos)</p>
+        <p><strong>Ubicación:</strong> La Pobla de Farnals, Valencia</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="habilidades">
+    <h2>Habilidades</h2>
+    <div class="skills">
+      <span class="skill-tag">Java</span>
+      <span class="skill-tag">HTML / CSS</span>
+      <span class="skill-tag">MySQL / MariaDB</span>
+      <span class="skill-tag">Git / GitHub</span>
+      <span class="skill-tag">Trabajo en equipo</span>
+      <span class="skill-tag">Autoaprendizaje</span>
+      <span class="skill-tag">Comunicación</span>
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <h2>Experiencia</h2>
+    <div class="item">
+      <h3>Camarero – Saints and Scholars</h3>
+      <p class="meta">Valencia · Jun 2023 – Sep 2023</p>
+      <ul>
+        <li>Atención a clientes de múltiples nacionalidades.</li>
+        <li>Trabajo bajo presión en un entorno dinámico.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="formacion">
+    <h2>Formación</h2>
+    <div class="item">
+      <h3>Técnico Superior en DAW</h3>
+      <p class="meta">IES Serpis, Valencia · Sep 2024 – Actualidad</p>
+    </div>
+    <div class="item">
+      <h3>Bachillerato</h3>
+      <p class="meta">IES Guillem d'Alcalà, La Pobla de Farnals · Sep 2022 – May 2024</p>
+    </div>
+  </section>
+
+  <section id="audio">
+    <h2>Top 5 lenguajes del curso</h2>
+    <audio controls>
+      <source src="audio_top5.ogg" type="audio/ogg">
+      Tu navegador no soporta audio.
+    </audio>
+  </section>
+
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <ul class="contacto-list">
+      <li>✉️ <a href="mailto:liamccbel@alu.edu.gva.es">liamccbel@alu.edu.gva.es</a></li>
+      <li>📱 (+34) 679 588 512</li>
+      <li>📍 La Pobla de Farnals, Valencia</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>© 2025 Liam McCluskey Bellver</p>
+  </footer>
+
+  <script>
+    function toggleWidget() {
+      var panel = document.getElementById('widget-panel');
+      if (panel.style.display === 'block') {
+        panel.style.display = 'none';
+      } else {
+        panel.style.display = 'block';
+      }
+    }
+    var tamanoActual = 16;
+    function aumentarTexto() {
+      tamanoActual += 2;
+      if (tamanoActual > 24) tamanoActual = 16;
+      document.body.style.fontSize = tamanoActual + 'px';
+    }
+    var alineado = false;
+    function toggleAlineacion() {
+      alineado = !alineado;
+      document.body.style.textAlign = alineado ? 'center' : '';
+    }
+    var contraste = false;
+    function toggleContraste() {
+      contraste = !contraste;
+      document.body.style.background = contraste ? '#000' : '';
+      document.body.style.color = contraste ? '#fff' : '';
+    }
+    var grises = false;
+    function toggleGrises() {
+      grises = !grises;
+      document.body.style.filter = grises ? 'grayscale(100%)' : '';
+    }
+    var enlaces = false;
+    function toggleEnlaces() {
+      enlaces = !enlaces;
+      var links = document.querySelectorAll('a');
+      for (var i = 0; i < links.length; i++) {
+        links[i].style.background = enlaces ? 'yellow' : '';
+        links[i].style.color = enlaces ? '#000' : '';
+        links[i].style.fontWeight = enlaces ? 'bold' : '';
+      }
+    }
+    var estructura = false;
+    function toggleEstructura() {
+      estructura = !estructura;
+      var bloques = document.querySelectorAll('section, header, nav, footer');
+      for (var i = 0; i < bloques.length; i++) {
+        bloques[i].style.outline = estructura ? '2px dashed red' : '';
+      }
+    }
+    function resetTodo() {
+      tamanoActual = 16;
+      alineado = false;
+      contraste = false;
+      grises = false;
+      enlaces = false;
+      estructura = false;
+
+      document.body.style.fontSize = '';
+      document.body.style.textAlign = '';
+      document.body.style.background = '';
+      document.body.style.color = '';
+      document.body.style.filter = '';
+
+      var links = document.querySelectorAll('a');
+      for (var i = 0; i < links.length; i++) {
+        links[i].style.background = '';
+        links[i].style.color = '';
+        links[i].style.fontWeight = '';
+      }
+
+      var bloques = document.querySelectorAll('section, header, nav, footer');
+      for (var i = 0; i < bloques.length; i++) {
+        bloques[i].style.outline = '';
+      }
+    }
+  </script>
+
+</body>
+</html>
